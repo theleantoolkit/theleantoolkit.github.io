@@ -1,0 +1,32 @@
+name: Add episode covers
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/images.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check the covers
+        run: |
+          mkdir -p img
+          B=https://buffer-media-uploads.s3.amazonaws.com/6b30f78164711067fd3cf784
+          while read n id; do curl -fsSL "$B/$id" -o "img/$n.jpg"; file "img/$n.jpg" | grep -q JPEG; done <<'EOF'
+          ep1 6b33937703fc383deed0f102
+          ep2 6b33937c89206fc571db9db2
+          ep3 6b339381569a3c139e796c5b
+          ep4 6b3393864357e0c719778a3c
+          ep5 6b33938b1503a7f086c63c1c
+          ep6 6b339390569a3c139e796c75
+          EOF
+      - name: Save them in the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Add episode covers"
+          git push
