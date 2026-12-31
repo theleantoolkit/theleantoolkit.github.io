@@ -22,6 +22,8 @@ jobs:
           ep4 6b3393864357e0c719778a3c
           ep5 6b33938b1503a7f086c63c1c
           ep6 6b339390569a3c139e796c75
+          ep7 6b36386635c3e849565671f2
+          ep8 6b36386a9f76bf9ccc556a5c
           EOF
       - name: Save them in the site
         run: |
